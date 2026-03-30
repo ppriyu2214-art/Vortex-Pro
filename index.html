@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VortexPro – Industrial Pumps, Compressors & Fluid Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Open Sans',sans-serif;color:#2b2b2b;background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:'Raleway',sans-serif}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+:root{--blue:#005f8e;--dark:#2b2b2b;--darker:#1c1c1c;--mid:#0d1b2a;--light:#f4f4f4;--border:#e0e0e0}
+
+/* HEADER */
+#header{position:fixed;top:0;left:0;right:0;z-index:999;padding:16px 72px;transition:background .3s}
+#header.scrolled{background:rgba(10,30,50,.72);backdrop-filter:blur(10px)}
+.h-inner{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.h-logo{font-family:'Raleway',sans-serif;font-size:24px;font-weight:900;color:#fff;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+.h-logo-icon{width:38px;height:38px;background:#00b4d8;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.h-logo-icon svg{width:20px;height:20px;color:#fff}
+.h-logo span{color:#00b4d8}
+.h-nav{display:flex;align-items:center;gap:20px}
+.ni{position:relative}
+.ni>a,.ni>button{color:#fff;font-size:16px;font-weight:500;font-family:'Open Sans',sans-serif;padding:6px 0;background:none;border:none;border-bottom:1px solid transparent;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:color .2s,border-color .2s}
+.ni>a:hover,.ni>button:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.ni svg.ch{width:11px;height:11px;transition:transform .2s}
+.ni:hover svg.ch{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 20px);left:50%;transform:translateX(-50%) translateY(-8px);min-width:300px;background:#fff;border-radius:16px;box-shadow:4px 4px 24px 10px rgba(10,30,50,.12);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;overflow:hidden}
+.ni:hover .dd{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.dd a{display:block;padding:14px 18px;font-size:13px;color:#2b2b2b;border-bottom:1px solid #f2f2f2;transition:background .15s,color .15s}
+.dd a:last-child{border-bottom:none}
+.dd a:hover{background:rgba(0,95,142,.07);color:var(--blue)}
+.h-cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;padding:18px 32px;border-radius:3px;font-family:'Open Sans',sans-serif;transition:opacity .2s;white-space:nowrap}
+.h-cta:hover{opacity:.9}
+.h-cta svg{width:14px;height:14px}
+.ham{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:6px;z-index:1100;position:relative}
+.ham svg{width:25px;height:25px}
+
+/* OVERLAY */
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:997}
+.mob-overlay.open{display:block}
+
+/* MOBILE MENU */
+.mob-menu{position:fixed;top:0;left:-320px;width:300px;height:100vh;background:rgba(10,25,45,.98);z-index:998;overflow-y:auto;transition:left .35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column}
+.mob-menu.open{left:0}
+.mob-inner{padding:80px 0 10px;flex:1}
+.mob-item>button,.mob-item>a{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 24px;color:rgba(255,255,255,.9);font-size:15px;font-weight:500;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;font-family:'Open Sans',sans-serif}
+.mob-item>a:hover,.mob-item>button:hover{background:rgba(255,255,255,.05);color:#fff}
+.mob-sub{display:none;background:rgba(0,0,0,.2)}
+.mob-sub.open{display:block}
+.mob-sub a{display:block;padding:10px 24px 10px 36px;font-size:13px;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.04)}
+.mob-sub a:hover{color:#fff}
+.mob-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:stretch}
+.mob-footer .h-cta{width:100%;justify-content:center}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#061624}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-fb{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1920&q=80') center/cover;z-index:0;display:none}
+.hero-ov{position:absolute;inset:0;background:rgba(6,22,36,.45);z-index:1}
+.hero-cont{position:relative;z-index:2;text-align:left;padding:170px 120px;width:100%;max-width:900px}
+.hero-eye{font-size:16px;font-weight:500;color:#fff;font-family:'Open Sans',sans-serif;margin-bottom:16px}
+.hero h1{font-size:60px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:48px}
+.hero-btns{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-start}
+.btn-blue{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;padding:16px 32px;border-radius:3px;font-family:'Open Sans',sans-serif;transition:opacity .2s}
+.btn-blue:hover{opacity:.9}
+.btn-outline-w{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;font-size:14px;font-weight:600;padding:16px 32px;border-radius:3px;font-family:'Open Sans',sans-serif;border:2px solid rgba(255,255,255,.6);transition:all .2s}
+.btn-outline-w:hover{background:rgba(255,255,255,.15)}
+
+/* QUICK CARDS */
+.qc-section{padding:25px 0 10px;background:#fff}
+.qc-inner{max-width:1442px;margin:0 auto;padding:0 72px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.qcard{border-radius:20px;overflow:hidden;cursor:pointer;padding-bottom:20px;transition:box-shadow .3s;position:relative;display:block}
+.qcard:hover{box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.qcard-img{border-radius:15px;overflow:hidden;margin-bottom:32px}
+.qcard-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:15px;transition:transform .4s}
+.qcard:hover .qcard-img img{transform:scale(1.03)}
+.qcard-title-row{display:flex;align-items:center;justify-content:space-between;padding:0 12px;margin-bottom:0}
+.qcard-title-row h5{font-size:20px;font-weight:700;color:#2b2b2b;line-height:1.3;flex:1;padding:0 8px}
+.qcard-icon{color:var(--blue);display:flex;align-items:center;flex-shrink:0;padding-right:8px}
+.qcard-icon svg{width:50px;height:50px}
+.qcard-desc{padding:0 20px;margin-top:0;font-size:14px;color:#6b5e5e;line-height:1.6;opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .6s ease}
+.qcard:hover .qcard-desc{opacity:1;transform:translateY(0)}
+.qcard-sep{margin:10px 12px 0;border:none;border-top:1px solid var(--border);transform:translateY(-30px);transition:transform .6s ease}
+.qcard:hover .qcard-sep{transform:translateY(-10px)}
+
+/* ABOUT */
+.about-section{padding:30px 0 20px;background:#fff}
+.about-inner{max-width:1442px;margin:0 auto;padding:0 72px}
+.about-top{display:flex;align-items:flex-start;margin-bottom:30px}
+.about-title-col{flex:0 0 70%}
+.about-eyebrow{font-size:15px;font-weight:500;color:#2b2b2b;margin-bottom:20px;font-family:'Open Sans',sans-serif}
+.about-h2{font-size:42px;font-weight:800;color:#2b2b2b;line-height:1.2;margin-bottom:48px}
+.about-arrow-col{flex:0 0 10%;display:flex;align-items:center;justify-content:center;padding-top:40px}
+.about-arrow{font-size:80px;color:var(--border);line-height:1;transition:transform .5s;cursor:default}
+.about-arrow:hover{transform:rotate(90deg)}
+.about-sep{border:none;border-top:1px solid var(--border);margin-bottom:30px}
+.about-grid{display:grid;grid-template-columns:45% 55%;gap:24px;align-items:flex-start}
+.about-img-col{margin-top:130px}
+.about-img-col img{width:100%;border-radius:20px;object-fit:cover}
+.about-text-col{padding-left:10px;padding-right:10px}
+.about-text-col h4{font-size:24px;font-weight:700;color:#2b2b2b;line-height:1.4;margin-bottom:24px;margin-right:80px}
+.about-text-col p{font-size:15px;color:#6b5e5e;line-height:1.75;margin-right:40px;margin-bottom:20px}
+.about-text-col p:last-of-type{margin-bottom:40px}
+.tabs-nav{display:flex;gap:4px;margin-bottom:0}
+.tab-btn{padding:20px;font-size:17px;font-weight:600;font-family:'Raleway',sans-serif;color:#6b5e5e;background:var(--light);border:none;cursor:pointer;border-radius:12px;transition:color .2s}
+.tab-btn.active{color:var(--blue)}
+.tab-content-wrap{padding:32px 20px 0;background:#fff}
+.tab-pane{display:none;font-size:15px;color:#6b5e5e;line-height:1.75}
+.tab-pane.active{display:block}
+
+/* SOLUTIONS */
+.sol-section{padding:20px 0;background:#fff}
+.sol-inner{max-width:calc(1400px + 30px);margin:0 auto;padding:0 15px}
+.sol-header-row{display:flex;align-items:flex-end;margin-bottom:32px}
+.sol-header-left{flex:0 0 50%;padding-right:32px}
+.sol-eyebrow{font-size:15px;font-weight:500;color:#2b2b2b;margin-bottom:20px;font-family:'Open Sans',sans-serif}
+.sol-h2{font-size:42px;font-weight:800;color:#2b2b2b;line-height:1.2}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.sol-card{border-radius:20px;overflow:hidden;display:block;position:relative;aspect-ratio:2/1}
+.sol-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sol-card:hover img{transform:scale(1.05)}
+.sol-caption{position:absolute;inset:0;background:rgba(10,25,50,.58);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:32px;opacity:0;transition:opacity .3s}
+.sol-card:hover .sol-caption{opacity:1}
+.sol-tag{font-size:11px;font-weight:700;color:#00b4d8;background:rgba(0,180,216,.18);border:1px solid rgba(0,180,216,.35);padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:10px;letter-spacing:.5px}
+.sol-caption h4{font-size:26px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:6px}
+.sol-caption p{font-size:14px;color:rgba(255,255,255,.82)}
+
+/* BLOG */
+.blog-section{padding:20px 0 21px;background:#fff}
+.blog-inner{max-width:1442px;margin:0 auto;padding:0 72px}
+.blog-header{text-align:center;margin-bottom:48px}
+.blog-eyebrow{font-size:15px;font-weight:500;color:#2b2b2b;margin-bottom:20px;font-family:'Open Sans',sans-serif}
+.blog-h2{font-size:42px;font-weight:800;color:#2b2b2b;line-height:1.2}
+.blog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.blog-card{background:var(--light);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:48px;transition:box-shadow .3s}
+.blog-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.blog-img-wrap{position:relative;flex-shrink:0}
+.blog-img-wrap a{display:block;aspect-ratio:0.95;overflow:hidden;border-radius:20px}
+.blog-img-wrap img{width:100%;height:100%;object-fit:cover;border-radius:20px;transition:transform .4s}
+.blog-card:hover .blog-img-wrap img{transform:scale(1.04)}
+.date-badge{position:absolute;bottom:0;right:20px;background:var(--blue);color:#fff;text-align:center;border-radius:15px;padding:10px 14px;min-width:64px;transition:transform .5s;z-index:2}
+.blog-card:hover .date-badge{transform:translateY(50px)}
+.date-day{font-size:34px;font-weight:800;font-family:'Raleway',sans-serif;line-height:1;margin-bottom:-4px}
+.date-mon{font-size:12px;font-weight:600;text-align:center}
+.blog-body{padding:40px 40px 0;flex:1;display:flex;flex-direction:column}
+.blog-cat{font-size:13px;color:#6b5e5e;margin-bottom:16px;font-family:'Open Sans',sans-serif}
+.blog-cat a{color:var(--blue);font-weight:600}
+.blog-cat a:hover{text-decoration:underline}
+.blog-title{font-size:20px;font-weight:700;color:#2b2b2b;line-height:1.4;margin-bottom:8px;flex:1;font-family:'Raleway',sans-serif}
+.blog-title a{color:inherit;transition:color .2s}
+.blog-title a:hover{color:var(--blue)}
+.blog-sep{flex:1;min-height:20px}
+.blog-read{display:inline-flex;align-items:center;gap:6px;margin:0 40px;font-size:14px;font-weight:600;color:#6b5e5e;border:none;border-bottom:1px solid #ccc;padding-bottom:14px;background:none;cursor:pointer;transition:color .2s,border-color .2s;font-family:'Open Sans',sans-serif;text-decoration:none}
+.blog-read:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.blog-read svg{width:14px;height:14px}
+
+/* FOOTER WAVE */
+.footer-wave{background:var(--mid);line-height:0}
+.footer-wave svg{display:block;width:100%}
+
+/* FOOTER */
+.footer-main{background:var(--mid);padding:48px 0 72px}
+.footer-cols{max-width:1442px;margin:0 auto;padding:0 72px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr 0.8fr;gap:40px}
+.fc h5{font-size:18px;font-weight:700;color:#00b4d8;font-family:'Raleway',sans-serif;margin-bottom:28px;font-style:italic}
+.fc-info p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:4px}
+.fc-info a{color:rgba(255,255,255,.75);transition:color .2s}
+.fc-info a:hover{color:#fff}
+.fc-phone{font-size:18px;font-weight:700;color:#fff;font-family:'Open Sans',sans-serif;margin-top:18px;margin-bottom:6px}
+.fc-hours{font-size:13px;color:rgba(255,255,255,.6)}
+.fc-links{list-style:none}
+.fc-links li{margin-bottom:20px}
+.fc-links a{font-size:13.5px;color:rgba(255,255,255,.75);transition:color .2s;font-family:'Open Sans',sans-serif;line-height:1.4;display:block}
+.fc-links a:hover{color:#fff}
+
+/* FOOTER BAR */
+.footer-bar{background:#060f18;padding:10px 0}
+.footer-bar-inner{max-width:1442px;margin:0 auto;padding:15px 72px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.fb-brand{font-family:'Raleway',sans-serif;font-size:22px;font-weight:900;color:#fff;letter-spacing:-1px}
+.fb-brand span{color:#00b4d8}
+.fb-tagline{flex:1;padding-left:20px;font-size:22px;font-weight:700;color:#fff;font-family:'Raleway',sans-serif;border-left:1px solid rgba(255,255,255,.15)}
+.fb-callus{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;font-size:14px;font-weight:600;padding:14px 28px;border:2px solid rgba(255,255,255,.5);border-radius:3px;font-family:'Open Sans',sans-serif;transition:background .2s,border-color .2s}
+.fb-callus:hover{background:var(--blue);border-color:var(--blue)}
+
+/* COPYRIGHT */
+.footer-copy{background:var(--mid);border-top:1px solid #0a1f35;padding:28px 0}
+.footer-copy-inner{max-width:1442px;margin:0 auto;padding:0 72px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.copy-text{font-size:13px;color:rgba(224,224,224,.45);font-family:'Open Sans',sans-serif}
+.copy-text a{color:rgba(224,224,224,.45);transition:color .2s}
+.copy-text a:hover{color:rgba(224,224,224,.8)}
+.socials{display:flex;gap:8px}
+.soc-ic{width:36px;height:36px;border-radius:8px;background:#1a2b3c;display:flex;align-items:center;justify-content:center;color:#d4d4d4;transition:background .2s,color .2s}
+.soc-ic:hover{background:var(--blue);color:#fff}
+.soc-ic svg{width:16px;height:16px}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  #header{padding:16px 30px}
+  .h-nav,.h-cta{display:none}
+  .ham{display:block}
+  .hero-cont{padding:100px 60px;max-width:100%}
+  .hero h1{font-size:44px}
+  .qc-inner{padding:0 30px;grid-template-columns:repeat(2,1fr)}
+  .about-inner{padding:0 30px}
+  .about-grid{grid-template-columns:1fr}
+  .about-img-col{margin-top:0}
+  .sol-grid{grid-template-columns:1fr}
+  .blog-inner{padding:0 30px}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-cols{padding:0 30px;grid-template-columns:repeat(2,1fr)}
+  .footer-bar-inner{padding:15px 30px}
+  .footer-copy-inner{padding:0 30px}
+}
+@media(max-width:600px){
+  #header{padding:14px 16px}
+  .hero-cont{padding:80px 24px;max-width:100%}
+  .hero h1{font-size:32px}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .qc-inner{padding:0 16px;grid-template-columns:1fr;gap:16px}
+  .about-inner{padding:0 16px}
+  .about-h2{font-size:28px}
+  .about-top{flex-direction:column}
+  .sol-header-row{flex-direction:column}
+  .sol-header-left{flex:none;width:100%;margin-bottom:24px}
+  .sol-h2{font-size:28px}
+  .blog-inner{padding:0 16px}
+  .blog-grid{grid-template-columns:1fr}
+  .blog-h2{font-size:28px}
+  .footer-cols{padding:0 16px;grid-template-columns:1fr}
+  .footer-bar-inner{padding:15px 16px;flex-direction:column;align-items:flex-start}
+  .fb-tagline{border-left:none;padding-left:0;font-size:16px}
+  .footer-copy-inner{padding:0 16px;flex-direction:column;align-items:flex-start}
+}
+
+/* PAGE SYSTEM */
+#main-view{display:block}
+.inner-page{display:none;min-height:100vh;padding-top:90px;background:#fff}
+.inner-page.active{display:block}
+.page-hero{background:linear-gradient(135deg,#0d1b2a 0%,#005f8e 100%);padding:80px 72px 60px;color:#fff}
+.page-hero-inner{max-width:1442px;margin:0 auto}
+.page-back{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.7);font-size:13px;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:20px;padding:8px 16px 8px 0;transition:color .2s;font-family:'Open Sans',sans-serif}
+.page-back svg{width:16px;height:16px}
+.page-back:hover{color:#fff}
+.page-hero h1{font-size:52px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:14px}
+.page-hero p{font-size:17px;color:rgba(255,255,255,.75);max-width:600px;line-height:1.75}
+.page-body{max-width:1442px;margin:0 auto;padding:56px 72px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.prod-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);transition:box-shadow .3s,transform .3s}
+.prod-card:hover{box-shadow:0 12px 40px rgba(0,95,142,.13);transform:translateY(-5px)}
+.prod-card-img{aspect-ratio:4/3;overflow:hidden}
+.prod-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod-card:hover .prod-card-img img{transform:scale(1.07)}
+.prod-card-body{padding:26px 26px 30px}
+.prod-card-tag{font-size:11px;font-weight:700;color:var(--blue);background:rgba(0,95,142,.09);padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase}
+.prod-card-body h4{font-size:20px;font-weight:700;color:#2b2b2b;margin-bottom:10px}
+.prod-card-body p{font-size:14px;color:#6b5e5e;line-height:1.7;margin-bottom:18px}
+.prod-card-specs{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.prod-card-specs li{font-size:11.5px;color:#6b5e5e;background:var(--light);padding:4px 10px;border-radius:12px}
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ind-card{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:3/4;cursor:pointer;display:block}
+.ind-card img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.ind-card:hover img{transform:scale(1.07)}
+.ind-card-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,20,40,.9) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px}
+.ind-card-tag{font-size:10px;font-weight:700;color:#00b4d8;background:rgba(0,180,216,.15);border:1px solid rgba(0,180,216,.3);padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px;letter-spacing:.5px}
+.ind-card-ov h4{font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.ind-card-ov p{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.5;transform:translateY(14px);opacity:0;transition:all .3s}
+.ind-card:hover .ind-card-ov p{opacity:1;transform:translateY(0)}
+.svc-page-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.svc-page-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:40px 36px;transition:box-shadow .3s,transform .3s;position:relative;overflow:hidden}
+.svc-page-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),#00b4d8);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.svc-page-card:hover{box-shadow:0 16px 48px rgba(0,95,142,.12);transform:translateY(-5px)}
+.svc-page-card:hover::before{transform:scaleX(1)}
+.svc-icon-wrap{width:52px;height:52px;background:rgba(0,95,142,.09);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--blue)}
+.svc-icon-wrap svg{width:24px;height:24px}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.proj-card{border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);background:#fff;transition:box-shadow .3s,transform .3s}
+.proj-card:hover{box-shadow:0 12px 36px rgba(0,95,142,.13);transform:translateY(-5px)}
+.proj-card-img{aspect-ratio:16/9;overflow:hidden}
+.proj-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj-card:hover .proj-card-img img{transform:scale(1.06)}
+.proj-card-body{padding:24px 24px 28px}
+.proj-card-tag{font-size:11px;font-weight:700;color:var(--blue);background:rgba(0,95,142,.09);padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase}
+.proj-card-body h4{font-size:19px;font-weight:700;color:#2b2b2b;margin-bottom:8px}
+.proj-card-body p{font-size:14px;color:#6b5e5e;line-height:1.7}
+@media(max-width:1100px){
+  .page-hero{padding:60px 30px 40px}
+  .page-body{padding:40px 30px}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .ind-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-page-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .page-hero{padding:50px 16px 30px}
+  .page-hero h1{font-size:32px}
+  .page-body{padding:28px 16px}
+  .prod-grid,.ind-grid,.proj-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="mob-overlay" id="mob-overlay" onclick="closeMob()"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="h-inner">
+    <a href="#" onclick="goHome()" class="h-logo">
+      <div class="h-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      Vortex<span>Pro</span>
+    </a>
+    <nav class="h-nav">
+      <div class="ni">
+        <a href="#about">About Us <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="dd">
+          <a href="#about">Our Story</a>
+          <a href="#about">Quality Certificates &amp; Certifications</a>
+          <a href="#about">Careers</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="ni">
+        <a href="javascript:void(0)" onclick="showPage('products')">Products <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="dd">
+          <a href="javascript:void(0)" onclick="showPage('products')">Centrifugal Pumps</a>
+          <a href="javascript:void(0)" onclick="showPage('products')">Industrial Compressors</a>
+          <a href="javascript:void(0)" onclick="showPage('products')">Rotary Screw Blowers</a>
+          <a href="javascript:void(0)" onclick="showPage('products')">Vacuum Systems</a>
+          <a href="javascript:void(0)" onclick="showPage('products')">Fluid Control Valves</a>
+          <a href="javascript:void(0)" onclick="showPage('products')">Custom Skid Systems</a>
+        </div>
+      </div>
+      <div class="ni">
+        <a href="#industries">Solutions <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="dd">
+          <a href="#industries">Oil &amp; Gas Fluid Solutions</a>
+          <a href="#industries">Chemical Industry Solutions</a>
+          <a href="#industries">Water Treatment Solutions</a>
+          <a href="#industries">Power Plant Solutions</a>
+          <a href="#industries">Mining &amp; Metallurgy Solutions</a>
+          <a href="#industries">Marine &amp; Offshore Solutions</a>
+          <a href="#industries">Food &amp; Beverage Solutions</a>
+          <a href="#industries">Pharmaceutical Solutions</a>
+        </div>
+      </div>
+      <div class="ni"><a href="javascript:void(0)" onclick="showPage('projects')">Projects</a></div>
+      <div class="ni">
+        <a href="javascript:void(0)" onclick="showPage('services')">Services <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="dd">
+          <a href="javascript:void(0)" onclick="showPage('services')">Engineering / Design / Optimization</a>
+          <a href="javascript:void(0)" onclick="showPage('services')">Maintenance / Service / Spare Parts</a>
+          <a href="javascript:void(0)" onclick="showPage('services')">Assembly / Commissioning</a>
+          <a href="javascript:void(0)" onclick="showPage('services')">Test / Measurement</a>
+        </div>
+      </div>
+      <div class="ni"><a href="#blog">Blog</a></div>
+    </nav>
+    <a href="#contact" class="h-cta">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+    <button class="ham" id="ham-btn" onclick="toggleMob()" aria-label="Menu">
+      <svg id="ham-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="close-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mob-menu" id="mob-menu">
+    <div class="mob-inner">
+      <div class="mob-item"><a href="#about" onclick="closeMob()">About Us</a></div>
+      <div class="mob-item"><button onclick="toggleSub('s-prod')">Products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mob-sub" id="s-prod">
+          <a href="javascript:void(0)" onclick="showPage('products');closeMob()">Centrifugal Pumps</a>
+          <a href="javascript:void(0)" onclick="showPage('products');closeMob()">Industrial Compressors</a>
+          <a href="javascript:void(0)" onclick="showPage('products');closeMob()">Rotary Screw Blowers</a>
+          <a href="javascript:void(0)" onclick="showPage('products');closeMob()">Vacuum Systems</a>
+        </div>
+      </div>
+      <div class="mob-item"><button onclick="toggleSub('s-sol')">Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mob-sub" id="s-sol">
+          <a href="#industries" onclick="closeMob()">Oil &amp; Gas</a>
+          <a href="#industries" onclick="closeMob()">Chemical Industry</a>
+          <a href="#industries" onclick="closeMob()">Water Treatment</a>
+          <a href="#industries" onclick="closeMob()">Power Generation</a>
+        </div>
+      </div>
+      <div class="mob-item"><a href="javascript:void(0)" onclick="showPage('projects');closeMob()">Projects</a></div>
+      <div class="mob-item"><button onclick="toggleSub('s-srv')">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mob-sub" id="s-srv">
+          <a href="javascript:void(0)" onclick="showPage('services');closeMob()">Engineering / Design</a>
+          <a href="javascript:void(0)" onclick="showPage('services');closeMob()">Maintenance / Spare Parts</a>
+          <a href="javascript:void(0)" onclick="showPage('services');closeMob()">Assembly / Commissioning</a>
+          <a href="javascript:void(0)" onclick="showPage('services');closeMob()">Test / Measurement</a>
+        </div>
+      </div>
+      <div class="mob-item"><a href="#blog" onclick="closeMob()">Blog</a></div>
+    </div>
+    <div class="mob-footer">
+      <a href="#contact" onclick="closeMob()" class="h-cta">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<div id="main-view">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video autoplay muted loop playsinline id="hero-vid" poster="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1920&q=80">
+    <source src="https://videos.pexels.com/video-files/3121459/3121459-uhd_2560_1440_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-fb" id="hero-fb"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-cont">
+    <p class="hero-eye">28 Years of Experience and Engineering to Master the Flow</p>
+    <h1>Industrial Pumps,<br>Compressors &amp; Fluid Systems</h1>
+    <div class="hero-btns">
+      <a href="#industries" class="btn-blue">Our Solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="javascript:void(0)" onclick="showPage('products')" class="btn-outline-w">Our Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK CARDS -->
+<section class="qc-section" id="qcards">
+  <div class="qc-inner">
+    <a href="javascript:void(0)" onclick="showPage('products')" class="qcard">
+      <div class="qcard-img"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80" alt="Our Products" loading="lazy"></div>
+      <div class="qcard-title-row">
+        <h5>Our Products</h5>
+        <div class="qcard-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="8"/>
+            <line x1="32" y1="4" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="60"/>
+            <line x1="4" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="60" y2="32"/>
+          </svg>
+        </div>
+      </div>
+      <p class="qcard-desc">Centrifugal Pumps &ndash; Axial Flow Pumps &ndash; Screw Compressors &ndash; Rotary Blowers &ndash; Vacuum Systems &ndash; Pressure Boosters &ndash; Custom Skid Packages</p>
+      <hr class="qcard-sep">
+    </a>
+    <a href="#industries" class="qcard">
+      <div class="qcard-img"><img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=800&q=80" alt="Our Solutions" loading="lazy"></div>
+      <div class="qcard-title-row">
+        <h5>Our Solutions</h5>
+        <div class="qcard-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="22" cy="20" r="10"/>
+            <path d="M4 56c0-9.941 8.059-18 18-18"/>
+            <circle cx="46" cy="40" r="14"/>
+            <polyline points="46 32 46 41 52 45"/>
+          </svg>
+        </div>
+      </div>
+      <p class="qcard-desc">Oil &amp; Gas &ndash; Chemical Industry &ndash; Water Treatment &ndash; Power Generation &ndash; Food &amp; Beverage &ndash; Mining &amp; Metallurgy &ndash; Marine &amp; Offshore</p>
+      <hr class="qcard-sep">
+    </a>
+    <a href="javascript:void(0)" onclick="showPage('projects')" class="qcard">
+      <div class="qcard-img"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80" alt="Our Projects" loading="lazy"></div>
+      <div class="qcard-title-row">
+        <h5>Our Projects</h5>
+        <div class="qcard-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="16" r="9"/>
+            <circle cx="46" cy="16" r="9"/>
+            <path d="M2 52c0-8.837 7.163-16 16-16"/>
+            <path d="M46 36c8.837 0 16 7.163 16 16"/>
+            <path d="M26 42l6-6-6-6"/>
+            <path d="M38 42l-6-6 6-6"/>
+          </svg>
+        </div>
+      </div>
+      <p class="qcard-desc">Information about the projects we have realized. Ongoing Projects &ndash; Completed Projects. Some of our global references</p>
+      <hr class="qcard-sep">
+    </a>
+    <a href="javascript:void(0)" onclick="showPage('services')" class="qcard">
+      <div class="qcard-img"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80" alt="Our Services" loading="lazy"></div>
+      <div class="qcard-title-row">
+        <h5>Our Services</h5>
+        <div class="qcard-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="16" r="8"/>
+            <path d="M16 56c0-8.837 7.163-16 16-16s16 7.163 16 16"/>
+            <circle cx="10" cy="28" r="5"/>
+            <circle cx="54" cy="28" r="5"/>
+          </svg>
+        </div>
+      </div>
+      <p class="qcard-desc">Engineering &amp; Design &ndash; R&amp;D &ndash; Maintenance &amp; Service &ndash; Spare Parts &ndash; Optimization &ndash; Test &amp; Measurement &ndash; Installation Commissioning &ndash; Overhaul</p>
+      <hr class="qcard-sep">
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-top">
+      <div class="about-title-col">
+        <p class="about-eyebrow">28 Years of Experience and Engineering: Technology That Controls the Flow</p>
+        <h2 class="about-h2">VortexPro &ndash;<br>Industrial Pumps, Compressors &amp; Fluid Systems</h2>
+      </div>
+      <div class="about-arrow-col">
+        <div class="about-arrow">&#8594;</div>
+      </div>
+    </div>
+    <hr class="about-sep">
+    <div class="about-grid">
+      <div class="about-img-col">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80" alt="VortexPro Facility" loading="lazy">
+      </div>
+      <div class="about-text-col">
+        <h4>VortexPro Machine Industry manufactures industrial pumps, compressors, blowers, and complete fluid management systems, including control panels, soundproof enclosures, and custom skid packages.</h4>
+        <p>With our modern facilities and expert technical team, we offer custom design and engineering services in areas such as high-pressure pump systems, multi-stage compressor units, and complete fluid control solutions for over 60 countries worldwide.</p>
+        <p>Our high-performance centrifugal pumps achieve flow rates up to 18,000 m&sup3;/h and pressures up to 600 bar. API 610, API 672, and ISO 9001:2015 certified &mdash; every product we deliver meets the highest international standards. Customers choose VortexPro because we offer customized engineering solutions for each project, ensuring quality, efficiency, and durability.</p>
+        <div class="tabs-nav">
+          <button class="tab-btn active" onclick="showTab('vision',this)">Our Vision</button>
+          <button class="tab-btn" onclick="showTab('mission',this)">Our Mission</button>
+          <button class="tab-btn" onclick="showTab('quality',this)">Our Quality Policy</button>
+        </div>
+        <div class="tab-content-wrap">
+          <div class="tab-pane active" id="tp-vision">To be the global leader in fluid engineering solutions &mdash; producing high quality, energy-efficient pump and compressor systems by combining cutting-edge technology and engineering. To be a customer-oriented, environmentally sensitive, continuously innovating company.</div>
+          <div class="tab-pane" id="tp-mission">To provide fluid systems and equipment needed by industrial organizations in a timely and complete manner. To be a reliable and innovative brand in the sector by prioritizing quality, customer satisfaction, and sustainability across all global operations.</div>
+          <div class="tab-pane" id="tp-quality">Our basic principle is to provide customers with reliable, high-quality products that comply with international standards. We improve product and service quality through continuous R&amp;D activities. We maintain full compliance with ISO 9001:2015, API 610, and API 672 requirements, and continuously improve our quality management systems.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sol-section" id="industries">
+  <div class="sol-inner">
+    <div class="sol-header-row">
+      <div class="sol-header-left">
+        <p class="sol-eyebrow">We Offer Fluid Solutions for You&hellip;</p>
+        <h2 class="sol-h2">Our Solutions</h2>
+      </div>
+    </div>
+    <div class="sol-grid">
+      <a href="#contact" class="sol-card">
+        <img src="https://netzero-events.com/wp-content/uploads/2023/11/AdobeStock_330141364-scaled.jpeg" alt="Oil &amp; Gas" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'">
+        <div class="sol-caption"><span class="sol-tag">Energy</span><h4>Oil &amp; Gas</h4><p>API 610-compliant pump &amp; compressor solutions for upstream, midstream, and downstream operations.</p></div>
+      </a>
+      <a href="#contact" class="sol-card">
+        <img src="https://images.unsplash.com/photo-1498855926480-d98e83099315?w=800&q=80" alt="Water Treatment" loading="lazy">
+        <div class="sol-caption"><span class="sol-tag">Environment</span><h4>Water Treatment</h4><p>High-efficiency pumping solutions for municipal water supply, wastewater, and desalination plants.</p></div>
+      </a>
+      <a href="#contact" class="sol-card">
+        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=800&q=80" alt="Chemical Industry" loading="lazy">
+        <div class="sol-caption"><span class="sol-tag">Process</span><h4>Chemical Industry</h4><p>Corrosion-resistant pumps and sealing systems for aggressive chemical and petrochemical processes.</p></div>
+      </a>
+      <a href="#contact" class="sol-card">
+        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&q=80" alt="Power Generation" loading="lazy">
+        <div class="sol-caption"><span class="sol-tag">Power</span><h4>Power Generation</h4><p>Boiler feed pumps, cooling water systems, and condensate extraction for thermal and nuclear plants.</p></div>
+      </a>
+      <a href="#contact" class="sol-card">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Food &amp; Beverage" loading="lazy">
+        <div class="sol-caption"><span class="sol-tag">Food</span><h4>Food &amp; Beverage</h4><p>Hygienic pumping solutions certified for food-grade applications, dairy, brewing, and beverage processing.</p></div>
+      </a>
+      <a href="#contact" class="sol-card">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80" alt="Mining &amp; Metallurgy" loading="lazy">
+        <div class="sol-caption"><span class="sol-tag">Mining</span><h4>Mining &amp; Metallurgy</h4><p>Heavy-duty slurry pumps and dewatering systems engineered for the harshest mining environments.</p></div>
+      </a>
+      <a href="#contact" class="sol-card">
+        <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?w=800&q=80" alt="Marine &amp; Offshore" loading="lazy">
+        <div class="sol-caption"><span class="sol-tag">Marine</span><h4>Marine &amp; Offshore</h4><p>Saltwater-resistant pumps and fluid systems for commercial shipping, naval, and offshore platforms.</p></div>
+      </a>
+      <a href="#contact" class="sol-card">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80" alt="Pharmaceutical" loading="lazy">
+        <div class="sol-caption"><span class="sol-tag">Life Sciences</span><h4>Pharmaceutical</h4><p>Sterile fluid handling and GMP-compliant pump systems for pharmaceutical and biotech manufacturing.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+  <div class="blog-inner">
+    <div class="blog-header">
+      <p class="blog-eyebrow">Industry and Company News</p>
+      <h2 class="blog-h2">Blog Posts and News</h2>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <a href="#blog"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Blog 1" loading="lazy"></a>
+          <div class="date-badge"><div class="date-day">12</div><div class="date-mon">Mar</div></div>
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">Category : <a href="#blog">Engineering</a></p>
+          <h3 class="blog-title"><a href="#blog">How to Select the Right Centrifugal Pump for High-Pressure Applications</a></h3>
+          <div class="blog-sep"></div>
+        </div>
+        <a href="#blog" class="blog-read">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <a href="#blog"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600&q=80" alt="Blog 2" loading="lazy"></a>
+          <div class="date-badge"><div class="date-day">28</div><div class="date-mon">Feb</div></div>
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">Category : <a href="#blog">Maintenance</a></p>
+          <h3 class="blog-title"><a href="#blog">Predictive Maintenance Strategies for Industrial Compressors: A Complete Guide</a></h3>
+          <div class="blog-sep"></div>
+        </div>
+        <a href="#blog" class="blog-read">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <a href="#blog"><img src="https://images.unsplash.com/photo-1498855926480-d98e83099315?w=600&q=80" alt="Blog 3" loading="lazy"></a>
+          <div class="date-badge"><div class="date-day">10</div><div class="date-mon">Feb</div></div>
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">Category : <a href="#blog">Sustainability</a></p>
+          <h3 class="blog-title"><a href="#blog">Energy-Efficient Pump Systems: Reducing Operating Costs by 25% in Water Treatment Plants</a></h3>
+          <div class="blog-sep"></div>
+        </div>
+        <a href="#blog" class="blog-read">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <a href="#blog"><img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=80" alt="Blog 4" loading="lazy"></a>
+          <div class="date-badge"><div class="date-day">22</div><div class="date-mon">Jan</div></div>
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">Category : <a href="#blog">Technology</a></p>
+          <h3 class="blog-title"><a href="#blog">API 610 vs ISO 5199: Choosing the Right Pump Standard for Your Application</a></h3>
+          <div class="blog-sep"></div>
+        </div>
+        <a href="#blog" class="blog-read">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER WAVE -->
+<div class="footer-wave">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" height="80" preserveAspectRatio="none">
+    <path fill="#0d1b2a" d="M0,80 L0,40 Q360,0 720,40 Q1080,80 1440,20 L1440,80 Z"/>
+  </svg>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-main">
+    <div class="footer-cols">
+      <div class="fc">
+        <h5>Contact Information</h5>
+        <div class="fc-info">
+          <p>800 Fluid Systems Blvd, Suite 500<br>Houston, TX 77056, USA</p>
+          <p style="margin-top:12px"><a href="mailto:info@vortexpro.com">info@vortexpro.com</a></p>
+        </div>
+        <div class="fc-phone">+1 (800) 867-5309</div>
+        <div class="fc-hours">[Monday &ndash; Friday | 07:00 &ndash; 18:00 CST]</div>
+      </div>
+      <div class="fc">
+        <h5>Services</h5>
+        <ul class="fc-links">
+          <li><a href="javascript:void(0)" onclick="showPage('services')">Engineering / Design / Optimization</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('services')">Maintenance / Service / Spare Parts</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('services')">Test / Measurement</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('services')">Assembly / Commissioning</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('services')">Retrofitting &amp; Upgrades</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h5>Products</h5>
+        <ul class="fc-links">
+          <li><a href="javascript:void(0)" onclick="showPage('products')">Centrifugal Pumps</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('products')">Industrial Compressors</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('products')">Rotary Screw Blowers</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('products')">Vacuum Systems</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('products')">Custom Fluid Skid Systems</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('products')">Fluid Control Valves</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h5>Solutions</h5>
+        <ul class="fc-links">
+          <li><a href="#industries">Oil &amp; Gas Fluid Solutions</a></li>
+          <li><a href="#industries">Chemical Industry Solutions</a></li>
+          <li><a href="#industries">Water Treatment Solutions</a></li>
+          <li><a href="#industries">Power Plant Solutions</a></li>
+          <li><a href="#industries">Food &amp; Beverage Solutions</a></li>
+          <li><a href="#industries">Mining &amp; Metallurgy Solutions</a></li>
+          <li><a href="#industries">Marine &amp; Offshore Solutions</a></li>
+          <li><a href="#industries">Pharmaceutical Solutions</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h5>Information</h5>
+        <ul class="fc-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#about">Quality Certificates</a></li>
+          <li><a href="#about">Careers</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('projects')">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-bar-inner">
+      <div class="fb-brand">Vortex<span>Pro</span></div>
+      <div class="fb-tagline">28 Years of Experience and Engineering to Master the Flow</div>
+      <a href="#contact" class="fb-callus">Call Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <div class="footer-copy-inner">
+      <p class="copy-text">&copy; 2026 VortexPro Industrial Fluid Systems Inc. All Rights Reserved.</p>
+      <div class="socials">
+        <a href="#" class="soc-ic" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" class="soc-ic" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="soc-ic" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
+        <a href="#" class="soc-ic" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hdr = document.getElementById('header');
+window.addEventListener('scroll', () => { hdr.classList.toggle('scrolled', window.scrollY > 60); }, {passive:true});
+let mobOpen = false;
+function toggleMob() {
+  mobOpen = !mobOpen;
+  document.getElementById('mob-menu').classList.toggle('open', mobOpen);
+  document.getElementById('mob-overlay').classList.toggle('open', mobOpen);
+  document.getElementById('ham-ico').style.display = mobOpen ? 'none' : 'block';
+  document.getElementById('close-ico').style.display = mobOpen ? 'block' : 'none';
+  document.body.style.overflow = mobOpen ? 'hidden' : '';
+}
+function closeMob() {
+  mobOpen = false;
+  document.getElementById('mob-menu').classList.remove('open');
+  document.getElementById('mob-overlay').classList.remove('open');
+  document.getElementById('ham-ico').style.display = 'block';
+  document.getElementById('close-ico').style.display = 'none';
+  document.body.style.overflow = '';
+}
+function toggleSub(id) { document.getElementById(id).classList.toggle('open'); }
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tp-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+const vid = document.getElementById('hero-vid');
+if(vid) {
+  vid.addEventListener('error', () => { vid.style.display='none'; document.getElementById('hero-fb').style.display='block'; });
+  vid.play().catch(() => { vid.style.display='none'; document.getElementById('hero-fb').style.display='block'; });
+}
+function showPage(page) {
+  document.getElementById('main-view').style.display = 'none';
+  document.querySelectorAll('.inner-page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + page);
+  if(pg) { pg.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+function goHome() {
+  document.querySelectorAll('.inner-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('main-view').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+}, {threshold:0.08});
+document.querySelectorAll('.qcard, .sol-card, .blog-card').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(20px)';
+  el.style.transition='opacity .5s ease, transform .5s ease, box-shadow .3s';
+  obs.observe(el);
+});
+</script>
+
+</div><!-- end main-view -->
+
+<!-- PRODUCTS PAGE -->
+<div class="inner-page" id="page-products">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="page-back" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Back to Home</button>
+      <h1>Our Products</h1>
+      <p>Industrial pumps, compressors, and fluid systems engineered for maximum performance and reliability across the world's most demanding applications.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="prod-grid">
+      <div class="prod-card"><div class="prod-card-img"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80" alt="Centrifugal Pumps" loading="lazy"></div><div class="prod-card-body"><span class="prod-card-tag">Pumps</span><h4>Centrifugal Pumps</h4><p>Single and multi-stage centrifugal pumps for high-flow, high-pressure applications in oil &amp; gas, water treatment, and chemical processing.</p><ul class="prod-card-specs"><li>Flow: up to 18,000 m&sup3;/h</li><li>Head: up to 2,800 m</li><li>API 610 compliant</li></ul></div></div>
+      <div class="prod-card"><div class="prod-card-img"><img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=80" alt="Axial Flow Pumps" loading="lazy"></div><div class="prod-card-body"><span class="prod-card-tag">Pumps</span><h4>Axial Flow Pumps</h4><p>High-capacity axial flow pumps ideal for irrigation, flood control, power plant cooling water, and large-volume transfer applications.</p><ul class="prod-card-specs"><li>Flow: up to 90,000 m&sup3;/h</li><li>Low head applications</li><li>Vertical &amp; horizontal</li></ul></div></div>
+      <div class="prod-card"><div class="prod-card-img"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Screw Compressors" loading="lazy"></div><div class="prod-card-body"><span class="prod-card-tag">Compressors</span><h4>Screw Compressors</h4><p>Twin-screw and single-screw compressors for industrial gas compression, refrigeration, and continuous duty process applications.</p><ul class="prod-card-specs"><li>Pressure: up to 40 bar</li><li>Flow: 100&ndash;50,000 m&sup3;/h</li><li>Oil-free available</li></ul></div></div>
+      <div class="prod-card"><div class="prod-card-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Rotary Blowers" loading="lazy"></div><div class="prod-card-body"><span class="prod-card-tag">Blowers</span><h4>Rotary Lobe Blowers</h4><p>Positive displacement rotary lobe blowers for pneumatic conveying, aeration, vacuum applications, and biogas handling.</p><ul class="prod-card-specs"><li>Pressure: up to 1.0 bar(g)</li><li>Flow: up to 8,500 m&sup3;/h</li><li>ATEX rated available</li></ul></div></div>
+      <div class="prod-card"><div class="prod-card-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Vacuum Systems" loading="lazy"></div><div class="prod-card-body"><span class="prod-card-tag">Vacuum</span><h4>Vacuum Systems</h4><p>Dry-running and liquid ring vacuum pumps for industrial vacuum generation in chemical, pharmaceutical, food, and paper industries.</p><ul class="prod-card-specs"><li>Vacuum: to 0.1 mbar(a)</li><li>Capacities to 25,000 m&sup3;/h</li><li>Dry &amp; wet types</li></ul></div></div>
+      <div class="prod-card"><div class="prod-card-img"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80" alt="Custom Skid Systems" loading="lazy"></div><div class="prod-card-body"><span class="prod-card-tag">Systems</span><h4>Custom Fluid Skid Systems</h4><p>Complete engineered skid packages including pumps, compressors, piping, instrumentation, control panels, and structural steel bases.</p><ul class="prod-card-specs"><li>Fully packaged &amp; tested</li><li>ATEX / IECEx certified</li><li>Plug-and-play delivery</li></ul></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES PAGE -->
+<div class="inner-page" id="page-services">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="page-back" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Back to Home</button>
+      <h1>Our Services</h1>
+      <p>Complete lifecycle support &mdash; from initial engineering design to long-term maintenance and performance optimization.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="svc-page-grid">
+      <div class="svc-page-card"><div class="svc-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><h4 style="font-size:20px;font-weight:700;color:#2b2b2b;margin-bottom:12px">Engineering &amp; Design / Optimization</h4><p style="font-size:15px;color:#6b5e5e;line-height:1.8">Hydraulic modeling, CFD simulation, and custom pump/compressor design using the latest CAD/CAE tools. Every system engineered to meet your exact flow, pressure, and efficiency requirements.</p></div>
+      <div class="svc-page-card"><div class="svc-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><h4 style="font-size:20px;font-weight:700;color:#2b2b2b;margin-bottom:12px">Maintenance / Service / Spare Parts</h4><p style="font-size:15px;color:#6b5e5e;line-height:1.8">Scheduled preventive maintenance and 24/7 emergency breakdown response. Full mechanical seal replacement, bearing overhaul, impeller refurbishment, and genuine OEM spare parts shipped worldwide within 24&ndash;48 hours.</p></div>
+      <div class="svc-page-card"><div class="svc-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41M2 12h2M20 12h2M12 2v2M12 20v2"/></svg></div><h4 style="font-size:20px;font-weight:700;color:#2b2b2b;margin-bottom:12px">Assembly / Commissioning</h4><p style="font-size:15px;color:#6b5e5e;line-height:1.8">Expert field installation, alignment, and commissioning by certified engineers. We ensure every system starts up correctly, meeting all performance specifications from day one.</p></div>
+      <div class="svc-page-card"><div class="svc-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h4 style="font-size:20px;font-weight:700;color:#2b2b2b;margin-bottom:12px">Test / Measurement</h4><p style="font-size:15px;color:#6b5e5e;line-height:1.8">Full hydraulic and mechanical performance testing per ISO 9906 and API standards. Our test facility handles flow rates up to 15,000 m&sup3;/h and pressures up to 600 bar, with complete data reporting.</p></div>
+      <div class="svc-page-card"><div class="svc-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="7" height="7"/><rect x="15" y="3" width="7" height="7"/><rect x="15" y="15" width="7" height="7"/><rect x="2" y="15" width="7" height="7"/></svg></div><h4 style="font-size:20px;font-weight:700;color:#2b2b2b;margin-bottom:12px">Retrofitting &amp; Performance Improvement</h4><p style="font-size:15px;color:#6b5e5e;line-height:1.8">Hydraulic re-rating, energy efficiency upgrades, and modernization of legacy pump and compressor systems. Extend asset life and reduce energy consumption by 15&ndash;30% with our retrofit solutions.</p></div>
+      <div class="svc-page-card"><div class="svc-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div><h4 style="font-size:20px;font-weight:700;color:#2b2b2b;margin-bottom:12px">R&amp;D / Overhaul</h4><p style="font-size:15px;color:#6b5e5e;line-height:1.8">In-house research and development for next-generation fluid system innovations. Complete pump and compressor overhaul services restoring equipment to original factory performance specifications.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS PAGE -->
+<div class="inner-page" id="page-projects">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="page-back" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Back to Home</button>
+      <h1>Our Projects</h1>
+      <p>Selected references from our global portfolio of successfully completed pump, compressor, and fluid system installations.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="proj-grid">
+      <div class="proj-card"><div class="proj-card-img"><img src="https://netzero-events.com/wp-content/uploads/2023/11/AdobeStock_330141364-scaled.jpeg" alt="Oil &amp; Gas" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'"></div><div class="proj-card-body"><span class="proj-card-tag">Oil &amp; Gas</span><h4>Offshore Platform Pump System</h4><p>Supply of 12 API 610 centrifugal pumps for crude oil transfer and seawater injection &mdash; North Sea offshore platform. Commissioned 2024.</p></div></div>
+      <div class="proj-card"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1498855926480-d98e83099315?w=600&q=80" alt="Water" loading="lazy"></div><div class="proj-card-body"><span class="proj-card-tag">Water Treatment</span><h4>Municipal Desalination Plant</h4><p>High-pressure pump systems for 180,000 m&sup3;/day SWRO desalination facility. Full skid packages designed, manufactured, and commissioned 2023.</p></div></div>
+      <div class="proj-card"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600&q=80" alt="Power" loading="lazy"></div><div class="proj-card-body"><span class="proj-card-tag">Power Generation</span><h4>Thermal Power Plant BFP Upgrade</h4><p>Boiler feed pump replacement and overhaul for 1,200 MW thermal plant. Energy savings of 12% achieved post-upgrade, 2023.</p></div></div>
+      <div class="proj-card"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&q=80" alt="Chemical" loading="lazy"></div><div class="proj-card-body"><span class="proj-card-tag">Chemical Processing</span><h4>Petrochemical Compressor Skids</h4><p>Custom screw compressor skid packages for ethylene cracker unit. Six units supplied, fully tested and commissioned on schedule.</p></div></div>
+      <div class="proj-card"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="Mining" loading="lazy"></div><div class="proj-card-body"><span class="proj-card-tag">Mining</span><h4>Mine Dewatering System</h4><p>High-capacity slurry pumping and dewatering systems for copper mine in Chile. 24 pumps installed at depths up to 800m.</p></div></div>
+      <div class="proj-card"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?w=600&q=80" alt="Marine" loading="lazy"></div><div class="proj-card-body"><span class="proj-card-tag">Marine &amp; Offshore</span><h4>LNG Carrier Pump Systems</h4><p>Cryogenic submersible cargo pumps for LNG carrier fleet of 8 vessels. Full installation, commissioning, and 5-year service contract.</p></div></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
